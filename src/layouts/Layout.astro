@@ -1,0 +1,43 @@
+---
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import VineDecoration from "../components/VineDecoration.astro";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "李伯詮的個人網站：線上履歷、作品集與部落格" } =
+  Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content={description} />
+    <title>{title} · 李伯詮</title>
+    <script is:inline>
+      const stored = localStorage.getItem("theme");
+      if (stored) document.documentElement.setAttribute("data-theme", stored);
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col font-sans">
+    <VineDecoration
+      class="hidden 2xl:block fixed -z-10 inset-y-0 left-8 w-36 pointer-events-none select-none"
+    />
+    <VineDecoration
+      flip
+      class="hidden 2xl:block fixed -z-10 inset-y-0 right-8 w-36 pointer-events-none select-none"
+    />
+    <Nav />
+    <main class="flex-1 w-full max-w-4xl mx-auto px-6 py-12">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

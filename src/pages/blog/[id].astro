@@ -1,0 +1,67 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Layout title={post.data.title} description={post.data.description}>
+  <article class="max-w-[68ch]">
+    <a href="/blog" class="text-xs font-mono mb-6 inline-block" style="color: var(--muted);">← 回部落格列表</a>
+    <h1 class="text-2xl font-semibold mb-2" style="text-wrap: balance;">{post.data.title}</h1>
+    <time class="text-xs font-mono block mb-8" style="color: var(--muted);">
+      {post.data.pubDate.toISOString().slice(0, 10)}
+    </time>
+    <div class="prose-content text-[15px] leading-[1.9]" style="color: var(--fg);">
+      <Content />
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .prose-content :global(h2) {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 2em 0 0.75em;
+  }
+  .prose-content :global(p) {
+    margin-bottom: 1.2em;
+  }
+  .prose-content :global(a) {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  .prose-content :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 0.1em 0.4em;
+    border-radius: 4px;
+  }
+  .prose-content :global(pre) {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 1em;
+    overflow-x: auto;
+  }
+  .prose-content :global(pre code) {
+    border: none;
+    padding: 0;
+  }
+  .prose-content :global(ul) {
+    list-style: disc;
+    padding-left: 1.5em;
+    margin-bottom: 1.2em;
+  }
+</style>

@@ -1,0 +1,70 @@
+---
+interface Props {
+  flip?: boolean;
+  class?: string;
+}
+const { flip = false, class: className = "" } = Astro.props;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 200 1600"
+  width="100%"
+  height="100%"
+  preserveAspectRatio="none"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  style={flip ? "transform: scaleX(-1);" : ""}
+  aria-hidden="true"
+>
+  <path
+    d="M100,1590 C140,1530 60,1470 100,1410 C140,1350 60,1290 100,1230 C140,1170 60,1110 100,1050 C140,990 60,930 100,870 C140,810 60,750 100,690 C140,630 60,570 100,510 C140,450 60,390 100,330 C140,270 60,210 100,150 C140,90 60,50 100,20 C102,12 101,8 100,5"
+    stroke="var(--accent)"
+    stroke-width="2"
+    stroke-linecap="round"
+    opacity="0.35"
+  ></path>
+
+  <!-- curling tendrils -->
+  <g stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" opacity="0.3">
+    <path d="M100,980 C120,965 130,975 120,990 C112,1000 100,995 103,982"></path>
+    <path d="M100,280 C80,265 70,275 80,290 C88,300 100,295 97,282"></path>
+  </g>
+
+  <!-- leaves -->
+  <g opacity="0.4" fill="var(--accent)">
+    <path d="M100,1410 C130,1400 155,1415 168,1440 C150,1448 122,1442 105,1422 Z"></path>
+    <path d="M100,1230 C70,1220 45,1235 32,1260 C50,1268 78,1262 95,1242 Z"></path>
+    <path d="M100,1050 C130,1040 155,1055 168,1080 C150,1088 122,1082 105,1062 Z"></path>
+    <path d="M100,870 C70,860 45,875 32,900 C50,908 78,902 95,882 Z"></path>
+    <path d="M100,690 C130,680 155,695 168,720 C150,728 122,722 105,702 Z"></path>
+    <path d="M100,510 C70,500 45,515 32,540 C50,548 78,542 95,522 Z"></path>
+    <path d="M100,330 C130,320 155,335 168,360 C150,368 122,362 105,342 Z"></path>
+    <path d="M100,150 C70,140 45,155 32,180 C50,188 78,182 95,162 Z"></path>
+  </g>
+
+  <!-- flower clusters -->
+  <g opacity="0.55">
+    <g transform="translate(100,80)">
+      <circle r="6" fill="var(--accent-warm)"></circle>
+      <circle cx="14" cy="-4" r="7" fill="var(--accent-warm)" opacity="0.7"></circle>
+      <circle cx="-14" cy="-4" r="7" fill="var(--accent-warm)" opacity="0.7"></circle>
+      <circle cx="8" cy="14" r="7" fill="var(--accent-warm)" opacity="0.7"></circle>
+      <circle cx="-8" cy="14" r="7" fill="var(--accent-warm)" opacity="0.7"></circle>
+    </g>
+    <g transform="translate(100,740) scale(0.8)">
+      <circle r="6" fill="var(--accent-warm)"></circle>
+      <circle cx="14" cy="-4" r="7" fill="var(--accent-warm)" opacity="0.7"></circle>
+      <circle cx="-14" cy="-4" r="7" fill="var(--accent-warm)" opacity="0.7"></circle>
+      <circle cx="8" cy="14" r="7" fill="var(--accent-warm)" opacity="0.7"></circle>
+      <circle cx="-8" cy="14" r="7" fill="var(--accent-warm)" opacity="0.7"></circle>
+    </g>
+    <g transform="translate(100,1500) scale(0.9)">
+      <circle r="6" fill="var(--accent-warm)"></circle>
+      <circle cx="14" cy="-4" r="7" fill="var(--accent-warm)" opacity="0.7"></circle>
+      <circle cx="-14" cy="-4" r="7" fill="var(--accent-warm)" opacity="0.7"></circle>
+      <circle cx="8" cy="14" r="7" fill="var(--accent-warm)" opacity="0.7"></circle>
+      <circle cx="-8" cy="14" r="7" fill="var(--accent-warm)" opacity="0.7"></circle>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,110 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const personalProjects = [
+  {
+    name: "stock_agent",
+    description: "台股 AI 分析 agent，每個開盤日定時產出盤前預測、開盤匯報、盤中檢核與盤後總結，並儲存歷史預測結果供準確率回測。",
+    tags: ["Python", "PostgreSQL", "pgvector", "Neo4j", "Claude Code CLI"],
+    note: "內部測試中，考量金融/投資建議相關免責問題暫不公開核心程式碼",
+    href: null,
+  },
+  {
+    name: "stock-agent-dashboard",
+    description: "stock_agent 系統的公開唯讀監控儀表板，展示約 28 個定時資料收集任務與 AI 決策管線的健康狀況、資料來源趨勢與績效追蹤。",
+    tags: ["FastAPI", "Next.js", "PostgreSQL"],
+    note: null,
+    href: "https://github.com/zunmatched/stock-agent-dashboard",
+  },
+  {
+    name: "mr-two",
+    description: "個人 Windows 桌面小工具，整合 Claude Code／Codex 用量即時追蹤，並提供上下班倒數、午休提醒、AI 任務完成通知等工作效率功能。",
+    tags: ["Electron"],
+    note: null,
+    href: "https://github.com/zunmatched/mr-two",
+  },
+];
+
+const workHighlights = [
+  {
+    name: "Redmine 知識庫 RAG 語意檢索系統",
+    description: "以 Docker 容器化部署，整合 bge-m3 本地向量模型與 PostgreSQL pgvector（HNSW 索引），將 33,000+ 筆歷史工單轉為可語意查詢的知識庫；設計 hash 指紋機制比對異動，同步穩定維持在 5 分鐘內完成。",
+    tags: ["RAG", "bge-m3", "pgvector", "Docker"],
+  },
+  {
+    name: "FAE AI 客戶報案自動化工具",
+    description: "串接 Gmail API + LLM Agent 自動判讀分級，並建立 Redmine 工單、推送 LINE 通知，已於景碩、家登、金像電三家半導體客戶正式上線，消除人工翻信箱流程。",
+    tags: ["LLM Agent", "Gmail API", "Redmine API"],
+  },
+  {
+    name: "APS 系統壓力測試",
+    description: "主導四階段測試方案（基線／穩定性／擴充性／核心運算），帶領 5 人跨職能團隊；定位系統承載上限 3,000 lot，並自行開發 Python 資源監控程式，記憶體佔用降低 88%。",
+    tags: ["Python", "系統效能測試"],
+  },
+];
+---
+
+<Layout title="作品集" description="李伯詮的個人專案與職務代表作">
+  <section class="mb-16">
+    <h1 class="text-2xl font-semibold mb-2">作品集</h1>
+    <p class="text-sm mb-8" style="color: var(--muted);">個人專案可直接看程式碼；職務代表作因客戶專案性質不公開原始碼，以文字說明呈現。</p>
+
+    <h2 class="text-xs uppercase tracking-widest mb-6 pb-3 border-b" style="color: var(--muted); border-color: var(--line);">
+      個人專案
+    </h2>
+    <div class="grid sm:grid-cols-2 gap-5 mb-16">
+      {
+        personalProjects.map((p) => (
+          <div class="rounded-xl border p-6 flex flex-col" style={`border-color: var(--line); background: var(--surface);`}>
+            <div class="flex items-start justify-between gap-3 mb-2">
+              <h3 class="font-semibold">{p.name}</h3>
+              {p.href && (
+                <a href={p.href} target="_blank" rel="noopener noreferrer" class="text-xs font-mono shrink-0" style="color: var(--accent);">
+                  GitHub ↗
+                </a>
+              )}
+            </div>
+            <p class="text-sm mb-4 flex-1" style="color: var(--muted);">
+              {p.description}
+            </p>
+            {p.note && (
+              <p class="text-xs mb-4" style="color: var(--accent-warm);">
+                {p.note}
+              </p>
+            )}
+            <div class="flex flex-wrap gap-1.5">
+              {p.tags.map((tag) => (
+                <span class="text-[11px] font-mono px-2.5 py-1 rounded-full border" style="border-color: var(--line); color: var(--muted);">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <h2 class="text-xs uppercase tracking-widest mb-6 pb-3 border-b" style="color: var(--muted); border-color: var(--line);">
+      職務代表作
+    </h2>
+    <div class="space-y-6">
+      {
+        workHighlights.map((p) => (
+          <div class="rounded-xl border p-6" style="border-color: var(--line); background: var(--surface);">
+            <h3 class="font-semibold mb-2">{p.name}</h3>
+            <p class="text-sm mb-4" style="color: var(--muted);">
+              {p.description}
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              {p.tags.map((tag) => (
+                <span class="text-[11px] font-mono px-2.5 py-1 rounded-full border" style="border-color: var(--line); color: var(--muted);">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</Layout>

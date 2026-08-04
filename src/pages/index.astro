@@ -1,17 +1,69 @@
 ---
+import Layout from "../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import headshot from "../assets/headshot.jpg";
 
+const stats = [
+  { num: "78", label: "支 Stored Procedure 根因診斷" },
+  { num: "↓83%", label: "ETL 轉置時間壓縮（1.5hr → 15min）" },
+  { num: "3", label: "家半導體客戶 AI 工具正式上線" },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="首頁">
+  <section class="py-6 grid sm:grid-cols-[1fr_auto] gap-10 items-start">
+    <div>
+      <p class="text-xs tracking-wide uppercase mb-3 font-mono" style="color: var(--accent);">
+        Data Engineer / AI Applications
+      </p>
+      <h1 class="text-3xl sm:text-4xl font-semibold mb-5" style="text-wrap: balance;">
+        把根因找出來，問題通常就解決一半了。
+      </h1>
+      <p class="max-w-2xl text-base leading-relaxed mb-10" style="color: var(--muted);">
+        我是李伯詮，四年以上資料工程實戰經驗，專長 PostgreSQL 效能調校與系統性根因診斷；近兩年將
+        LLM Agent 與 RAG 系統帶進實際工作流程，完整走過設計、開發到企業客戶端落地的全流程。目前正在尋找下一個能持續深化技術深度的產品團隊。
+      </p>
+
+      <div class="flex gap-10 flex-wrap mb-12">
+        {
+          stats.map((s) => (
+            <div>
+              <div class="text-2xl font-semibold font-mono" style="color: var(--accent);">
+                {s.num}
+              </div>
+              <div class="text-xs mt-1 max-w-[14ch]" style="color: var(--muted);">
+                {s.label}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="flex gap-4 flex-wrap">
+        <a
+          href="/resume"
+          class="px-5 py-2.5 rounded-lg text-sm font-semibold"
+          style="background: var(--accent); color: var(--accent-ink);"
+        >
+          看完整履歷
+        </a>
+        <a
+          href="/portfolio"
+          class="px-5 py-2.5 rounded-lg text-sm font-semibold border"
+          style="border-color: var(--muted);"
+        >
+          看作品集
+        </a>
+      </div>
+    </div>
+
+    <Image
+      src={headshot}
+      alt="李伯詮"
+      width={400}
+      height={561}
+      class="w-40 h-40 sm:w-56 sm:h-56 rounded-full object-cover order-first sm:order-last mx-auto sm:mx-0"
+      style="border: 3px solid var(--accent);"
+    />
+  </section>
+</Layout>

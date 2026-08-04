@@ -1,0 +1,141 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const bio = `我叫李伯詮，1995年生，現居新竹。大學主修物理，碩士轉入生醫科學與工程，以基因數據分析為研究核心，累積扎實的量化思維與 R／Python 統計分析能力。畢業後擔任 Python 工程師，結合數據分析與後端開發，確立軟體工程職涯方向，並於 2022 年轉入資料工程領域，現任職資料工程師近四年。
+
+在宇清數位智慧股份有限公司，我從晶圓廠智慧排程系統的 PostgreSQL 資料層建置出發，累積四年以上進階實務。面對系統效能問題，我習慣先定位根因而非單點修補：曾主動盤查全廠 78 支 Stored Procedure，找出未強制使用 Partition Key 過濾的共通根因並制定團隊規範；也曾透過多輪分階段重構，將客戶 ETL 轉置流程時間壓縮 83%（1.5 小時→15 分鐘）。
+
+近兩年我也將 AI 技術帶進實際工作流程：獨立開發企業 Redmine 知識庫 RAG 語意檢索系統，也主導開發串接 Gmail API 與 LLM Agent 的客戶報案自動化工具，已於三家半導體客戶正式上線。這些經驗讓我從傳統資料工程延伸到 AI 應用落地，完整走過 LLM Agent 設計、RAG 系統建置到企業工具導入的全流程。`;
+
+const skillGroups = [
+  {
+    title: "資料庫",
+    items: ["PostgreSQL（4 年，Function / Stored Procedure / Partition / 效能調校）", "pgvector（IVFFlat、HNSW）", "Oracle（跨平台 ETL）"],
+  },
+  {
+    title: "程式語言",
+    items: ["Python（4 年，資料管線 / REST API / 自動化工具）", "SQL（4 年，PostgreSQL 為主）"],
+  },
+  {
+    title: "AI / LLM",
+    items: [
+      "PyTorch（兩階段級聯網路、Mixture of Experts、label smoothing）",
+      "LLM Agent 設計（Harness / Feedback Loop / Graph Engineering）",
+      "RAG 系統建置（bge-m3 + pgvector）",
+      "Semantic Search / Vector Database",
+    ],
+  },
+  {
+    title: "框架 / 工具",
+    items: ["FastAPI、pandas、psycopg2", "Docker", "GitLab（版控 / CI/CD）", "Gmail API、LINE Notify、Redmine API"],
+  },
+];
+
+const experience = [
+  {
+    company: "宇清數位智慧股份有限公司",
+    role: "資料工程師",
+    period: "2022-07 ~ 迄今",
+    highlights: [
+      "從零建立晶圓廠智慧排程系統 PostgreSQL 資料層，設計當前／歷史雙 Partition 表策略",
+      "主動盤查全廠 78 支 Stored Procedure，定位效能問題共通根因並制定團隊讀取規範",
+      "接手景碩 APS 專案，經多輪分階段重構將 ETL 轉置時間壓縮 83%（1.5 小時→15 分鐘）",
+      "獨立開發企業 Redmine 知識庫 RAG 語意檢索系統，整合 bge-m3 + pgvector，服務 33,000+ 筆歷史工單",
+      "主導開發 AI 客戶報案自動化工具（Gmail API + LLM Agent），已於三家半導體客戶正式上線",
+    ],
+  },
+  {
+    company: "國立雲林科技大學",
+    role: "智慧教育管理師（Python 工程師）",
+    period: "2021-07 ~ 2022-06",
+    highlights: [
+      "整合廠商 API 與網路爬蟲，彙整 1,851 位學生、33,318 筆學習足跡資料",
+      "以 PyTorch 設計兩階段級聯深度學習模型，搭配 label smoothing 與 Mixture of Experts 客製化優化",
+      "設計 LINE Bot 推播的學習建議模型，並追蹤點擊行為形成完整 feedback loop",
+    ],
+  },
+];
+
+const education = [
+  { school: "國立中央大學", degree: "碩士，生醫科學與工程學系（基因體數據分析，R／Python 統計分析）", period: "2018-09 ~ 2020-08" },
+  { school: "中原大學", degree: "學士，物理學系（額外加修數位音樂就業學程）", period: "2013-09 ~ 2018-06" },
+];
+---
+
+<Layout title="履歷" description="李伯詮的線上履歷：資料工程與 AI 應用經驗">
+  <section class="mb-16">
+    <h1 class="text-2xl font-semibold mb-6">自傳</h1>
+    <div class="space-y-4 text-[15px] leading-[1.9] max-w-[68ch]" style="color: var(--fg);">
+      {bio.split("\n\n").map((p) => <p>{p}</p>)}
+    </div>
+  </section>
+
+  <section class="mb-16">
+    <h2 class="text-xs uppercase tracking-widest mb-6 pb-3 border-b" style="color: var(--muted); border-color: var(--line);">
+      技能
+    </h2>
+    <div class="grid sm:grid-cols-2 gap-x-10 gap-y-8">
+      {
+        skillGroups.map((group) => (
+          <div>
+            <h3 class="text-sm font-semibold mb-3" style="color: var(--accent);">
+              {group.title}
+            </h3>
+            <ul class="space-y-1.5 text-sm" style="color: var(--muted);">
+              {group.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mb-16">
+    <h2 class="text-xs uppercase tracking-widest mb-6 pb-3 border-b" style="color: var(--muted); border-color: var(--line);">
+      工作經歷
+    </h2>
+    <div class="space-y-10">
+      {
+        experience.map((job) => (
+          <div>
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 mb-1">
+              <h3 class="font-semibold">{job.company}</h3>
+              <span class="text-xs font-mono" style="color: var(--muted);">
+                {job.period}
+              </span>
+            </div>
+            <p class="text-sm mb-3" style="color: var(--accent);">
+              {job.role}
+            </p>
+            <ul class="space-y-1.5 text-sm list-disc pl-5" style="color: var(--fg);">
+              {job.highlights.map((h) => <li>{h}</li>)}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section>
+    <h2 class="text-xs uppercase tracking-widest mb-6 pb-3 border-b" style="color: var(--muted); border-color: var(--line);">
+      學歷
+    </h2>
+    <div class="space-y-5">
+      {
+        education.map((e) => (
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+            <div>
+              <h3 class="font-semibold">{e.school}</h3>
+              <p class="text-sm" style="color: var(--muted);">
+                {e.degree}
+              </p>
+            </div>
+            <span class="text-xs font-mono" style="color: var(--muted);">
+              {e.period}
+            </span>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</Layout>

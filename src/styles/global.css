@@ -1,1 +1,66 @@
 @import "tailwindcss";
+
+:root {
+  --bg: #eef0ef;
+  --surface: #ffffff;
+  --fg: #14181a;
+  --accent: #1f6f68;
+  --accent-ink: #ffffff;
+  --accent-warm: #b0703a;
+  --accent-warm-ink: #ffffff;
+  --muted: #5b6360;
+  --line: rgba(20, 24, 26, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12181a;
+    --surface: #1b2224;
+    --fg: #eceeed;
+    --accent: #57bdb1;
+    --accent-ink: #08201d;
+    --accent-warm: #dca46b;
+    --accent-warm-ink: #2a1a0b;
+    --muted: #97a3a0;
+    --line: rgba(236, 238, 237, 0.14);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #12181a;
+  --surface: #1b2224;
+  --fg: #eceeed;
+  --accent: #57bdb1;
+  --accent-ink: #08201d;
+  --accent-warm: #dca46b;
+  --accent-warm-ink: #2a1a0b;
+  --muted: #97a3a0;
+  --line: rgba(236, 238, 237, 0.14);
+}
+
+:root[data-theme="light"] {
+  --bg: #eef0ef;
+  --surface: #ffffff;
+  --fg: #14181a;
+  --accent: #1f6f68;
+  --accent-ink: #ffffff;
+  --accent-warm: #b0703a;
+  --accent-warm-ink: #ffffff;
+  --muted: #5b6360;
+  --line: rgba(20, 24, 26, 0.14);
+}
+
+@theme {
+  --font-sans: -apple-system, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", ui-monospace, monospace;
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}

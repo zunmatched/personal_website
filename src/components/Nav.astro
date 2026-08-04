@@ -1,0 +1,63 @@
+---
+const links = [
+  { href: "/", label: "首頁" },
+  { href: "/resume", label: "履歷" },
+  { href: "/portfolio", label: "作品集" },
+  { href: "/blog", label: "部落格" },
+];
+const current = Astro.url.pathname;
+---
+
+<header class="border-b" style="border-color: var(--line);">
+  <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="/" class="font-semibold tracking-tight" style="color: var(--fg);">李伯詮</a>
+    <nav class="flex items-center gap-6 text-sm">
+      {
+        links.map((link) => {
+          const active =
+            current === link.href ||
+            (link.href !== "/" && current.startsWith(link.href));
+          return (
+            <a
+              href={link.href}
+              class={active ? "font-semibold" : ""}
+              style={active ? "color: var(--accent);" : "color: var(--muted);"}
+            >
+              {link.label}
+            </a>
+          );
+        })
+      }
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="切換深淺色模式"
+        class="ml-2 w-8 h-8 rounded-full border flex items-center justify-center text-sm cursor-pointer"
+        style="border-color: var(--muted);"
+      >
+        <span id="theme-icon">🌙</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  function currentTheme() {
+    const attr = document.documentElement.getAttribute("data-theme");
+    if (attr) return attr;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+  }
+  function applyIcon() {
+    const icon = document.getElementById("theme-icon");
+    if (icon) icon.textContent = currentTheme() === "dark" ? "☀️" : "🌙";
+  }
+  document.getElementById("theme-toggle")?.addEventListener("click", () => {
+    const next = currentTheme() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+    applyIcon();
+  });
+  applyIcon();
+</script>
