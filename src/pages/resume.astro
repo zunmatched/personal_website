@@ -5,7 +5,7 @@ const bio = `我叫李伯詮，1995年生，現居新竹。大學主修物理，
 
 在宇清數位智慧股份有限公司，我從晶圓廠智慧排程系統的 PostgreSQL 資料層建置出發，累積四年以上進階實務。面對系統效能問題，我習慣先定位根因而非單點修補：曾主動盤查全廠 78 支 Stored Procedure，找出未強制使用 Partition Key 過濾的共通根因並制定團隊規範；也曾透過多輪分階段重構，將客戶 ETL 轉置流程時間壓縮 83%（1.5 小時→15 分鐘）。
 
-近兩年我也將 AI 技術帶進實際工作流程：獨立開發企業 Redmine 知識庫 RAG 語意檢索系統，也主導開發串接 Gmail API 與 LLM Agent 的客戶報案自動化工具，已於三家半導體客戶正式上線。這些經驗讓我從傳統資料工程延伸到 AI 應用落地，完整走過 LLM Agent 設計、RAG 系統建置到企業工具導入的全流程。`;
+近兩年我也將 AI 技術帶進實際工作流程：自建多 Agent 執行框架（harness），把散落在程式與工單中的業務邏輯蒸餾為結構化 LLM Wiki，供 AI 精準調用；過程中也為快速從歷史工單沉澱可用知識，獨立開發企業 Redmine 知識庫 RAG 語意檢索系統，並主導開發串接 Gmail API 與 LLM Agent 的客戶報案自動化工具，已於三家半導體客戶正式上線。這些經驗讓我從傳統資料工程延伸到 AI 應用落地，完整走過 LLM Agent 設計、知識工程到企業工具導入的全流程。`;
 
 const skillGroups = [
   {
@@ -21,6 +21,7 @@ const skillGroups = [
     items: [
       "PyTorch（兩階段級聯網路、Mixture of Experts、label smoothing）",
       "LLM Agent 設計（Harness / Feedback Loop / Graph Engineering）",
+      "LLM Wiki／Domain Skills Library 建置",
       "RAG 系統建置（bge-m3 + pgvector）",
       "Semantic Search / Vector Database",
     ],
@@ -40,7 +41,8 @@ const experience = [
       "從零建立晶圓廠智慧排程系統 PostgreSQL 資料層，設計當前／歷史雙 Partition 表策略",
       "主動盤查全廠 78 支 Stored Procedure，定位效能問題共通根因並制定團隊讀取規範",
       "接手景碩 APS 專案，經多輪分階段重構將 ETL 轉置時間壓縮 83%（1.5 小時→15 分鐘）",
-      "獨立開發企業 Redmine 知識庫 RAG 語意檢索系統，整合 bge-m3 + pgvector，服務 33,000+ 筆歷史工單",
+      "自建多 Agent 執行框架（harness），將業務邏輯圖譜化後蒸餾為結構化 LLM Wiki，供 AI Agent 精準調用",
+      "為快速沉澱 Redmine 歷史工單知識，獨立開發 RAG 語意檢索系統，整合 bge-m3 + pgvector，服務 33,000+ 筆歷史工單",
       "主導開發 AI 客戶報案自動化工具（Gmail API + LLM Agent），已於三家半導體客戶正式上線",
     ],
   },
